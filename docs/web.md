@@ -37,7 +37,7 @@ that TSNEXEC has no native entry and runs it on the emulator.
 | `INN_WEB_PRELOAD_DIR` | empty | A local C: drive (for example `work/inn-c`) packed into `inn.data` and mounted at `/c`. Development only: that file holds the user's media, so a build made with it must never be published. Changes in the directory need a relink (`touch runtime/web/shell.html`). |
 
 Link settings worth knowing: `INVOKE_RUN=0` (the page calls `main` once the drive is ready),
-`EXIT_RUNTIME=0`, `-lidbfs.js` and `-lwebsocket.js`, `FS` and `callMain` exported.
+`EXIT_RUNTIME=0`, `-lidbfs.js` and `-lwebsocket.js`, `FS`, `IDBFS` and `callMain` exported (`page.js` mounts `Module.IDBFS`; Emscripten 6.0.13 removed `FS.filesystems`).
 
 ## Running
 

@@ -533,7 +533,7 @@ async function mountDrive() {
   }
   if (!exists(DRIVE)) FS.mkdir(DRIVE);
   if (typeof indexedDB === 'undefined') return;
-  FS.mount(FS.filesystems.IDBFS, {}, DRIVE);
+  FS.mount(Module.IDBFS, {}, DRIVE);   // exported by CMake; FS.filesystems is gone since Emscripten 6.0.13
   page.persistent = true;
   await syncDrive(true);
   if (exists(programPath())) {

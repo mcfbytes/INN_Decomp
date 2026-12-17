@@ -99,7 +99,7 @@ if(EMSCRIPTEN)
     target_compile_definitions(${target} PRIVATE INN_ASYNCIFY=1)
     target_link_options(${target} PRIVATE -sSTACK_SIZE=1048576 -sUSE_SDL=2 -sALLOW_MEMORY_GROWTH=1
       -sINITIAL_MEMORY=64MB -sINVOKE_RUN=0 -sEXIT_RUNTIME=0 -sFORCE_FILESYSTEM=1 -sENVIRONMENT=web
-      -sEXPORTED_RUNTIME_METHODS=callMain,FS -lidbfs.js -lwebsocket.js)
+      -sEXPORTED_RUNTIME_METHODS=callMain,FS,IDBFS -lidbfs.js -lwebsocket.js)
     if(suffix STREQUAL ".html")
       target_link_options(${target} PRIVATE --shell-file ${CMAKE_BINARY_DIR}/shell.html)
       set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS ${CMAKE_BINARY_DIR}/shell.html)
