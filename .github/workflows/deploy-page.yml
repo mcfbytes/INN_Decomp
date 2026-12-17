@@ -28,9 +28,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  EMSDK_VERSION: '6.0.12'
-  # emscripten-core/emsdk tag 6.0.12 (the tag name is the SDK version it installs)
-  EMSDK_COMMIT: 35ff8a6d150541276abbc6bae512ca90bcfbe220
+  EMSDK_VERSION: '7.0.5'
+  # emscripten-core/emsdk tag 7.0.5 (the tag name is the SDK version it installs)
+  EMSDK_COMMIT: 5ae2b4675db7bf3f066f9b2c74f6e45837e2c0dd
 
 jobs:
   # No environment and no secrets: it compiles repository code only. It has the same `if` as deploy, so a
@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -50,7 +50,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends ninja-build
 
       - name: Cache emsdk
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/emsdk
           key: emsdk-${{ env.EMSDK_VERSION }}-${{ env.EMSDK_COMMIT }}-${{ runner.os }}
@@ -85,7 +85,7 @@ jobs:
       # Object files, the static library and the ninja bookkeeping are not needed. Hidden files (.ninja_*)
       # are not uploaded by default.
       - name: Upload the build
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build-web
           path: |
@@ -119,11 +119,11 @@ jobs:
           [ -n "$DEPLOYMENT_TOKEN" ] || { echo "::error::The secret AZURE_STATIC_WEB_APPS_API_TOKEN is empty."; missing=1; }
           exit "$missing"
 
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: build-web
           path: build-web

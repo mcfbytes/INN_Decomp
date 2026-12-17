@@ -5,7 +5,7 @@ that the upstream code lacks goes in our own files, never in patches to the vend
 
 | Component | Path | Version | License | Upstream | Used by |
 |---|---|---|---|---|---|
-| Nuked-OPL3 | `third_party/nuked-opl3/` (`opl3.c`, `opl3.h`, `LICENSE`) | 1.8, commit `765ec962e473aeb767e4cba74ffdc8f588ffbfe8` (2026-08-24), fetched 2026-10-14 | LGPL-2.1-or-later | <https://github.com/nukeykt/Nuked-OPL3> | `runtime/src/opl.c` (OPL2 synthesis) |
+| Nuked-OPL3 | `third_party/nuked-opl3/` (`opl3.c`, `opl3.h`, `LICENSE`) | 1.8, commit `267ec689abd2792469698a85bec1ebb4d57254ce` (2026-12-11), fetched 2026-12-17 | LGPL-2.1-or-later | <https://github.com/nukeykt/Nuked-OPL3> | `runtime/src/opl.c` (OPL2 synthesis) |
 
 ## Nuked-OPL3
 
@@ -22,7 +22,7 @@ SHA-256 of the vendored files:
 
 | File | SHA-256 |
 |---|---|
-| `opl3.c` | `59eb873fdb6d52bc7977a0fcbb97c1bae03dd71cc88e3acddbcc01b7121bfe03` |
+| `opl3.c` | `bb8b987c31760efe1a2d9da4a8815f1a66ef4567749d320f2bca0259ee5ff454` |
 | `opl3.h` | `a84266b8d71a4929f15f573afbe407fd24310b77757d855835dacabf68763679` |
 | `LICENSE` | `20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331` |
 

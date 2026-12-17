@@ -59,7 +59,7 @@ produces the game.
 
 ## 4. Milestones
 
-- [x] **M0** Repo, plan, toolchain (Emscripten 6.0.12 in `/mnt/source/tools/emsdk`).
+- [x] **M0** Repo, plan, toolchain (Emscripten in `/mnt/source/tools/emsdk`: 6.0.12 at the time, 7.0.5 since 2026-12-17).
 - [x] **M1** `dosrt` with the interpreter: MZ loader, EXEC, DOS file I/O, VGA mode 13h, keyboard,
       mouse, PIT, UART. Native SDL2 build. TSNEXEC + LSCITV reach the dial screen.
 - [x] **M2** UART over TCP to `innkeeperd`; the client logs on and reaches the map (2026-10-14).

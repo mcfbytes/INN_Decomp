@@ -1227,7 +1227,7 @@ workflow does nothing.
 
 Two jobs:
 
-- **build** has no environment and no secrets. It installs ninja and emsdk 6.0.12 (cloned at a pinned commit and
+- **build** has no environment and no secrets. It installs ninja and emsdk 7.0.5 (cloned at a pinned commit and
   cached), configures with `-DINN_LIFTED_DIR=/nonexistent`, builds, runs `tools/test_package.sh` on the result and
   uploads the build directory (without `CMakeFiles` and the object files) as a one-day artifact. The test runs
   here, before any production `site.json` exists.

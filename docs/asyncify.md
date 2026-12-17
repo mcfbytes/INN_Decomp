@@ -20,6 +20,8 @@ variant with `typeof WebAssembly.Suspending`.**
   warns `ASYNCIFY=1 is not compatible with -fwasm-exceptions`, but Binaryen instruments `try` bodies. The
   unsupported case is an unwind that starts inside a `catch` body, and the C code's only catch bodies are
   setjmp landing pads.
+  Rechecked 2026-12-17 with emsdk 7.0.5: the same warning, `test_native` and `test_native_asyncify` pass, and
+  both variants boot in headless Chromium (`?suspend=asyncify` for the fallback) and run the emulator at real speed.
   The standard (exnref) encoding crashes `wasm-opt --asyncify`, so the build pins `-sWASM_LEGACY_EXCEPTIONS=1`.
 - Emscripten's JS longjmp (`SUPPORT_LONGJMP=emscripten`, `invoke_*` treated as async imports) also works,
   but it costs the same and needs a second compile of every object, so it is not used.
